@@ -601,16 +601,46 @@
       } catch (e) {}
     }
 
-    function speak(text) {
-      haptic("light");
-      try {
+    var currentAudio = null;
+
+    function playVoice(text, lang, onEnded) {
+      var url =
+        "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" +
+        lang +
+        "&q=" +
+        encodeURIComponent(text);
+      var audio = new Audio(url);
+      currentAudio = audio;
+      if (onEnded) audio.onended = onEnded;
+      audio.play().catch(function () {
         if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
           var u = new SpeechSynthesisUtterance(text);
-          u.lang = "en-US";
+          u.lang = lang === "uz" ? "uz-UZ" : "en-US";
           u.rate = 0.95;
+          if (onEnded) u.onend = onEnded;
           window.speechSynthesis.speak(u);
         }
+      });
+    }
+
+    function speak(enText, uzText) {
+      haptic("light");
+      try {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio = null;
+        }
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        var cleanUz = uzText ? uzText.split("/")[0].trim() : "";
+        playVoice(enText, "en", function () {
+          if (cleanUz) {
+            setTimeout(function () {
+              playVoice(cleanUz, "uz", null);
+            }, 250);
+          }
+        });
       } catch (e) {}
     }
 
@@ -685,7 +715,7 @@
         var topic = topicNames[i];
         var words = data.topics[topic];
         html +=
-          '<div class="list-item" onclick="renderWordList(\'' + lvl + '\', \'' + escapeJs(topic) + '\')">' +
+                    '<div class="list-item" onclick="renderWordList(\'' + lvl + '\', \'' + escapeJs(topic) + '\')">' +
             '<div class="badge-circle ' + data.color + '">' + topic.charAt(0) + '</div>' +
             '<div class="item-info">' +
               '<div class="item-title">' + topic + '</div>' +
@@ -708,7 +738,7 @@
 
       var html =
         '<div class="nav-bar">' +
-                    '<button class="back-btn" onclick="renderTopics(\'' + lvl + '\')">‹ ' + lvl + '</button>' +
+          '<button class="back-btn" onclick="renderTopics(\'' + lvl + '\')">‹ ' + lvl + '</button>' +
           '<button class="study-btn" onclick="startFlashcardsFromEncoded(\'' + encoded + '\', \'' + titleEncoded + '\')">🎯 Yodlash</button>' +
         '</div>' +
         '<div class="section-title"><span>' + topic + ' (' + words.length + ' ta)</span></div>' +
@@ -724,7 +754,7 @@
               '<div class="word-en">' + en + done + '</div>' +
               '<div class="word-uz">' + uz + '</div>' +
             '</div>' +
-            '<button class="audio-btn" onclick="speak(\'' + escapeJs(en) + '\')">🔊</button>' +
+            '<button class="audio-btn" onclick="speak(\'' + escapeJs(en) + '\', \'' + escapeJs(uz) + '\')">🔊</button>' +
           '</div>';
       }
 
@@ -754,7 +784,7 @@
               '<div class="word-en">' + en + '</div>' +
               '<div class="word-uz">' + uz + '</div>' +
             '</div>' +
-            '<button class="audio-btn" onclick="speak(\'' + escapeJs(en) + '\')">🔊</button>' +
+            '<button class="audio-btn" onclick="speak(\'' + escapeJs(en) + '\', \'' + escapeJs(uz) + '\')">🔊</button>' +
           '</div>';
       }
 
@@ -762,7 +792,7 @@
       app.innerHTML = html;
     }
 
-    var deck = [];
+        var deck = [];
     var idx = 0;
     var deckTitle = "";
 
@@ -822,7 +852,7 @@
             '<div class="card-face">' +
               '<span class="card-tag">' + deckTitle + '</span>' +
               '<div class="card-word">' + en + '</div>' +
-              '<button class="audio-btn" style="margin-bottom:12px;" onclick="event.stopPropagation(); speak(\'' + escapeJs(en) + '\')">🔊</button>' +
+              '<button class="audio-btn" style="margin-bottom:12px;" onclick="event.stopPropagation(); speak(\'' + escapeJs(en) + '\', \'' + escapeJs(uz) + '\')">🔊</button>' +
               '<div class="card-hint">Tarjimasini ko\'rish uchun kartochkani bosing</div>' +
             '</div>' +
             '<div class="card-face card-back">' +
@@ -837,7 +867,7 @@
           '</div>' +
         '</div>';
 
-      speak(en);
+      speak(en, uz);
     }
 
     function nextCard(known) {
@@ -869,7 +899,7 @@
         var lvl = levels[i];
         var topicsObj = VOCAB[lvl].topics;
         var topicKeys = Object.keys(topicsObj);
-        for (var t = 0; t < topicKeys.length; t++) {
+                for (var t = 0; t < topicKeys.length; t++) {
           var words = topicsObj[topicKeys[t]];
           for (var w = 0; w < words.length; w++) {
             if (words[w][0].toLowerCase().indexOf(q) !== -1 || words[w][1].toLowerCase().indexOf(q) !== -1) {
@@ -890,7 +920,7 @@
               '<div class="word-en">[' + item[0] + '] ' + item[1] + '</div>' +
               '<div class="word-uz">' + item[2] + '</div>' +
             '</div>' +
-            '<button class="audio-btn" onclick="speak(\'' + escapeJs(item[1]) + '\')">🔊</button>' +
+            '<button class="audio-btn" onclick="speak(\'' + escapeJs(item[1]) + '\', \'' + escapeJs(item[2]) + '\')">🔊</button>' +
           '</div>';
       }
       html += '</div>';
@@ -925,3 +955,7 @@
   </script>
 </body>
 </html>
+
+
+          
+    
