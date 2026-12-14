@@ -34,26 +34,25 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
-    /* Header */
     .header {
       text-align: center;
-      padding: 24px 16px 14px;
-      animation: fadeDown 0.5s var(--ease);
+      padding: 22px 16px 12px;
+      animation: fadeDown 0.45s var(--ease);
     }
 
     .avatar {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       margin: 0 auto 12px;
       border-radius: 50%;
       background: linear-gradient(135deg, #5288c1, #2b5278);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 30px;
       box-shadow: 0 8px 24px var(--accent-glow);
     }
 
@@ -68,17 +67,16 @@
       color: var(--subtext);
       margin-top: 6px;
       line-height: 1.4;
-      max-width: 310px;
+      max-width: 320px;
       margin-inline: auto;
     }
 
-    /* Search Bar */
     .search-wrap {
-      padding: 6px 16px 14px;
+      padding: 6px 16px 12px;
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(23, 33, 43, 0.85);
+      background: rgba(23, 33, 43, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
@@ -112,10 +110,9 @@
       color: var(--subtext);
     }
 
-    /* Section Title */
     .section-title {
       padding: 8px 18px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--subtext);
       text-transform: uppercase;
@@ -125,14 +122,13 @@
       align-items: center;
     }
 
-    /* BotFather Style List Card */
     .card-group {
       margin: 0 16px 18px;
       background: var(--surface);
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
-      animation: fadeUp 0.45s var(--ease);
+      animation: fadeUp 0.4s var(--ease);
     }
 
     .list-item {
@@ -149,7 +145,7 @@
       content: "";
       position: absolute;
       bottom: 0;
-      left: 68px;
+      left: 70px;
       right: 0;
       height: 1px;
       background: var(--border);
@@ -201,11 +197,10 @@
 
     .chevron {
       color: var(--subtext);
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 600;
     }
 
-    /* Word Row */
     .word-item {
       display: flex;
       align-items: center;
@@ -221,14 +216,12 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      padding-right: 10px;
     }
 
     .word-en {
       font-size: 16px;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .word-uz {
@@ -245,9 +238,10 @@
       border-radius: 50%;
       font-size: 16px;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       transition: transform 0.15s var(--ease), background 0.2s;
     }
 
@@ -257,12 +251,12 @@
       color: #fff;
     }
 
-    /* Back Bar */
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 10px 16px;
+      gap: 10px;
     }
 
     .back-btn {
@@ -274,9 +268,6 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       transition: transform 0.15s var(--ease);
     }
 
@@ -286,9 +277,9 @@
       background: var(--accent);
       border: none;
       color: #fff;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 14px var(--accent-glow);
@@ -297,15 +288,14 @@
 
     .study-btn:active { transform: scale(0.95); }
 
-    /* 3D Flashcard Mode */
     .flash-container {
-      padding: 12px 16px;
+      padding: 10px 16px;
       perspective: 1000px;
     }
 
     .flashcard {
       width: 100%;
-      height: 240px;
+      height: 235px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.55s var(--ease);
@@ -320,6 +310,7 @@
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -327,29 +318,29 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 22px;
       text-align: center;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
 
     .card-back {
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, #232e3c, #1d2733);
+      background: linear-gradient(145deg, #232e3c, #1c2632);
     }
 
     .card-tag {
       position: absolute;
-      top: 16px;
-      left: 18px;
+      top: 14px;
+      left: 16px;
       font-size: 12px;
       color: var(--subtext);
-      background: rgba(255,255,255,0.05);
+      background: rgba(255, 255, 255, 0.05);
       padding: 4px 10px;
       border-radius: 8px;
     }
 
     .card-word {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -363,14 +354,14 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .btn-no, .btn-yes {
       padding: 14px;
       border-radius: 14px;
       border: none;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s var(--ease);
@@ -380,11 +371,10 @@
     .btn-yes { background: rgba(52, 199, 89, 0.18); color: var(--green); }
     .btn-no:active, .btn-yes:active { transform: scale(0.96); }
 
-    /* Modal for Adding Custom Word */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
@@ -397,7 +387,7 @@
       width: 100%;
       background: var(--surface);
       border-radius: 22px 22px 0 0;
-      padding: 20px 18px 32px;
+      padding: 20px 18px 30px;
       animation: slideUp 0.35s var(--ease);
     }
 
@@ -424,25 +414,24 @@
       padding: 13px;
       font-size: 16px;
       font-weight: 600;
-      margin-top: 6px;
+      margin-top: 4px;
       cursor: pointer;
     }
 
-    /* Bottom Floating Stats Pill */
     .bottom-bar {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 16px;
       right: 16px;
       background: rgba(35, 46, 60, 0.92);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       z-index: 30;
     }
 
@@ -457,7 +446,7 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -494,8 +483,7 @@
     <button class="study-btn" onclick="startGlobalFlashcards()">⚡ Tezkor mashq</button>
   </div>
 
-  <!-- Yangi so'z qo'shish oynasi -->
-  <div class="modal-backdrop" id="addModal" onclick="closeModal(event)">
+  <div class="modal-backdrop" id="addModal" onclick="closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3>➕ Yangi so'z qo'shish</h3>
       <input type="text" id="newEn" class="input-field" placeholder="Inglizcha so'z (masalan: resilient)" />
@@ -505,17 +493,23 @@
   </div>
 
   <script>
-    const tg = window.Telegram?.WebApp;
+    const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#17212b");
-      tg.setBackgroundColor("#17212b");
+      try {
+        tg.setHeaderColor("#17212b");
+        tg.setBackgroundColor("#17212b");
+      } catch (e) {}
     }
 
-    const haptic = (type = "light") => {
-      try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {}
-    };
+    function haptic(type) {
+      try {
+        if (tg && tg.HapticFeedback) {
+          tg.HapticFeedback.impactOccurred(type || "light");
+        }
+      } catch (e) {}
+    }
 
     const VOCAB = {
       A1: {
@@ -591,119 +585,343 @@
       }
     };
 
-    let customWords = JSON.parse(localStorage.getItem("customWords") || "[]");
-    let learnedSet = new Set(JSON.parse(localStorage.getItem("learnedWords") || "[]"));
+    var customWords = [];
+    var learnedSet = new Set();
+
+    try {
+      customWords = JSON.parse(localStorage.getItem("customWords") || "[]");
+      learnedSet = new Set(JSON.parse(localStorage.getItem("learnedWords") || "[]"));
+    } catch (e) {}
 
     function updateLearnedUI() {
-      document.getElementById("learnedCount").textContent = learnedSet.size;
-      localStorage.setItem("learnedWords", JSON.stringify([...learnedSet]));
+      var el = document.getElementById("learnedCount");
+      if (el) el.textContent = learnedSet.size;
+      try {
+        localStorage.setItem("learnedWords", JSON.stringify(Array.from(learnedSet)));
+      } catch (e) {}
     }
-    updateLearnedUI();
 
     function speak(text) {
       haptic("light");
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-US";
-        u.rate = 0.95;
-        window.speechSynthesis.speak(u);
-      }
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = 0.95;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     function renderHome() {
-      const app = document.getElementById("app");
-      let html = `
-        <div class="section-title"><span>Darajalar (CEFR)</span></div>
-        <div class="card-group">
-          <div class="list-item" onclick="openModal()">
-            <div class="badge-circle c-add">+</div>
-            <div class="item-info">
-              <div class="item-title" style="color: var(--accent)">Yangi so'z qo'shish</div>
-              <div class="item-sub">O'zingizning shaxsiy lug'atingizga (${customWords.length} ta)</div>
-            </div>
-          </div>
-      `;
+      var app = document.getElementById("app");
+      var html = '<div class="section-title"><span>Darajalar (CEFR)</span></div><div class="card-group">';
 
-      for (const [lvl, data] of Object.entries(VOCAB)) {
-        const count = Object.values(data.topics).reduce((a, b) => a + b.length, 0);
-        html += `
-          <div class="list-item" onclick="renderTopics('${lvl}')">
-            <div class="badge-circle ${data.color}">${lvl}</div>
-            <div class="item-info">
-              <div class="item-title">${lvl} Daraja (${count} ta so'z)</div>
-              <div class="item-sub">${data.desc}</div>
-            </div>
-            <div class="chevron">›</div>
-          </div>
-        `;
+      html +=
+        '<div class="list-item" onclick="openModal()">' +
+          '<div class="badge-circle c-add">+</div>' +
+          '<div class="item-info">' +
+            '<div class="item-title" style="color: var(--accent)">Yangi so\'z qo\'shish</div>' +
+            '<div class="item-sub">O\'zingizning shaxsiy lug\'atingizga (' + customWords.length + ' ta)</div>' +
+          '</div>' +
+        '</div>';
+
+      var levels = Object.keys(VOCAB);
+      for (var i = 0; i < levels.length; i++) {
+        var lvl = levels[i];
+        var data = VOCAB[lvl];
+        var topicNames = Object.keys(data.topics);
+        var count = 0;
+        for (var t = 0; t < topicNames.length; t++) {
+          count += data.topics[topicNames[t]].length;
+        }
+        html +=
+          '<div class="list-item" onclick="renderTopics(\'' + lvl + '\')">' +
+            '<div class="badge-circle ' + data.color + '">' + lvl + '</div>' +
+            '<div class="item-info">' +
+              '<div class="item-title">' + lvl + ' Daraja (' + count + ' ta so\'z)</div>' +
+              '<div class="item-sub">' + data.desc + '</div>' +
+            '</div>' +
+            '<div class="chevron">›</div>' +
+          '</div>';
       }
 
-      if (customWords.length) {
-        html += `
-          <div class="list-item" onclick="renderCustomWords()">
-            <div class="badge-circle c-b1">★</div>
-            <div class="item-info">
-              <div class="item-title">Mening so'zlarim</div>
-              <div class="item-sub">${customWords.length} ta shaxsiy so'z</div>
-            </div>
-            <div class="chevron">›</div>
-          </div>
-        `;
+      if (customWords.length > 0) {
+        html +=
+          '<div class="list-item" onclick="renderCustomWords()">' +
+            '<div class="badge-circle c-b1">★</div>' +
+            '<div class="item-info">' +
+              '<div class="item-title">Mening so\'zlarim</div>' +
+              '<div class="item-sub">' + customWords.length + ' ta shaxsiy so\'z</div>' +
+            '</div>' +
+            '<div class="chevron">›</div>' +
+          '</div>';
       }
 
-      html += `</div>`;
+      html += '</div>';
       app.innerHTML = html;
+      updateLearnedUI();
     }
 
     function renderTopics(lvl) {
       haptic("light");
-      const data = VOCAB[lvl];
-      const app = document.getElementById("app");
-      let html = `
-        <div class="nav-bar">
-          <button class="back-btn" onclick="renderHome()">‹ Orqaga</button>
-          <span style="font-weight:700">${lvl} Mavzulari</span>
-        </div>
-        <div class="card-group">
-      `;
+      var data = VOCAB[lvl];
+      var app = document.getElementById("app");
+      var topicNames = Object.keys(data.topics);
 
-      for (const [topic, words] of Object.entries(data.topics)) {
-        html += `
-          <div class="list-item" onclick="renderWordList('${lvl}', '${topic}')">
-            <div class="badge-circle ${data.color}">${topic[0]}</div>
-            <div class="item-info">
-              <div class="item-title">${topic}</div>
-              <div class="item-sub">${words.length} ta so'z • Bosib ko'rish</div>
-            </div>
-            <div class="chevron">›</div>
-          </div>
-        `;
+      var html =
+        '<div class="nav-bar">' +
+          '<button class="back-btn" onclick="renderHome()">‹ Orqaga</button>' +
+          '<span style="font-weight:700">' + lvl + ' Mavzulari</span>' +
+        '</div>' +
+        '<div class="card-group">';
+
+      for (var i = 0; i < topicNames.length; i++) {
+        var topic = topicNames[i];
+        var words = data.topics[topic];
+        html +=
+          '<div class="list-item" onclick="renderWordList(\'' + lvl + '\', \'' + escapeJs(topic) + '\')">' +
+            '<div class="badge-circle ' + data.color + '">' + topic.charAt(0) + '</div>' +
+            '<div class="item-info">' +
+              '<div class="item-title">' + topic + '</div>' +
+              '<div class="item-sub">' + words.length + ' ta so\'z • Bosib ko\'rish</div>' +
+            '</div>' +
+            '<div class="chevron">›</div>' +
+          '</div>';
       }
-      html += `</div>`;
+
+      html += '</div>';
       app.innerHTML = html;
     }
 
     function renderWordList(lvl, topic) {
       haptic("light");
-      const words = VOCAB[lvl].topics[topic];
-      const app = document.getElementById("app");
-      let html = `
-        <div class="nav-bar">
-          <button class="back-btn" onclick="renderTopics('${lvl}')">‹ ${lvl}</button>
-          <button class="study-btn" onclick='startFlashcards(${JSON.stringify(words)}, "${lvl} • ${topic}")'>🎯 Yodlash</button>
-        </div>
-        <div class="section-title"><span>${topic} (${words.length} ta)</span></div>
-        <div class="card-group">
-      `;
+      var words = VOCAB[lvl].topics[topic] || [];
+      var app = document.getElementById("app");
+      var encoded = encodeURIComponent(JSON.stringify(words));
+      var titleEncoded = encodeURIComponent(lvl + " • " + topic);
 
-      words.forEach(([en, uz]) => {
-        const done = learnedSet.has(en) ? " ✅" : "";
-        html += `
-          <div class="word-item">
-            <div class="word-left">
-              <div class="word-en">${en}${done}</div>
-              <div class="word-uz">${uz}</div>
-            </div>
-            <button class="audio-btn" onclick="speak('${en.replace(/'/g, "\\'")}')">🔊</button>
-          
+      var html =
+        '<div class="nav-bar">' +
+                    '<button class="back-btn" onclick="renderTopics(\'' + lvl + '\')">‹ ' + lvl + '</button>' +
+          '<button class="study-btn" onclick="startFlashcardsFromEncoded(\'' + encoded + '\', \'' + titleEncoded + '\')">🎯 Yodlash</button>' +
+        '</div>' +
+        '<div class="section-title"><span>' + topic + ' (' + words.length + ' ta)</span></div>' +
+        '<div class="card-group">';
+
+      for (var i = 0; i < words.length; i++) {
+        var en = words[i][0];
+        var uz = words[i][1];
+        var done = learnedSet.has(en) ? " ✅" : "";
+        html +=
+          '<div class="word-item">' +
+            '<div class="word-left">' +
+              '<div class="word-en">' + en + done + '</div>' +
+              '<div class="word-uz">' + uz + '</div>' +
+            '</div>' +
+            '<button class="audio-btn" onclick="speak(\'' + escapeJs(en) + '\')">🔊</button>' +
+          '</div>';
+      }
+
+      html += '</div>';
+      app.innerHTML = html;
+    }
+
+    function renderCustomWords() {
+      haptic("light");
+      var app = document.getElementById("app");
+      var encoded = encodeURIComponent(JSON.stringify(customWords));
+      var titleEncoded = encodeURIComponent("Shaxsiy so'zlar");
+
+      var html =
+        '<div class="nav-bar">' +
+          '<button class="back-btn" onclick="renderHome()">‹ Orqaga</button>' +
+          '<button class="study-btn" onclick="startFlashcardsFromEncoded(\'' + encoded + '\', \'' + titleEncoded + '\')">🎯 Yodlash</button>' +
+        '</div>' +
+        '<div class="card-group">';
+
+      for (var i = 0; i < customWords.length; i++) {
+        var en = customWords[i][0];
+        var uz = customWords[i][1];
+        html +=
+          '<div class="word-item">' +
+            '<div class="word-left">' +
+              '<div class="word-en">' + en + '</div>' +
+              '<div class="word-uz">' + uz + '</div>' +
+            '</div>' +
+            '<button class="audio-btn" onclick="speak(\'' + escapeJs(en) + '\')">🔊</button>' +
+          '</div>';
+      }
+
+      html += '</div>';
+      app.innerHTML = html;
+    }
+
+    var deck = [];
+    var idx = 0;
+    var deckTitle = "";
+
+    function startFlashcardsFromEncoded(encodedWords, encodedTitle) {
+      var words = JSON.parse(decodeURIComponent(encodedWords));
+      var title = decodeURIComponent(encodedTitle);
+      startFlashcards(words, title);
+    }
+
+    function startGlobalFlashcards() {
+      var all = customWords.slice();
+      var levels = Object.keys(VOCAB);
+      for (var i = 0; i < levels.length; i++) {
+        var topicsObj = VOCAB[levels[i]].topics;
+        var topicKeys = Object.keys(topicsObj);
+        for (var t = 0; t < topicKeys.length; t++) {
+          all = all.concat(topicsObj[topicKeys[t]]);
+        }
+      }
+      all.sort(function() { return Math.random() - 0.5; });
+      startFlashcards(all.slice(0, 25), "Tezkor mashq");
+    }
+
+    function startFlashcards(words, title) {
+      haptic("medium");
+      deck = words;
+      idx = 0;
+      deckTitle = title;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      var app = document.getElementById("app");
+      if (idx >= deck.length) {
+        haptic("heavy");
+        app.innerHTML =
+          '<div class="flash-container" style="text-align:center; padding-top:28px;">' +
+            '<div style="font-size:46px; margin-bottom:10px;">🎉</div>' +
+            '<h2>Ajoyib natija!</h2>' +
+            '<p style="color:var(--subtext); margin:8px 0 20px;">"' + deckTitle + '" bo\'limidagi barcha so\'zlarni ko\'rib chiqdingiz.</p>' +
+            '<button class="study-btn" onclick="renderHome()">Bosh sahifaga qaytish</button>' +
+          '</div>';
+        return;
+      }
+
+      var pair = deck[idx];
+      var en = pair[0];
+      var uz = pair[1];
+
+      app.innerHTML =
+        '<div class="nav-bar">' +
+          '<button class="back-btn" onclick="renderHome()">✕ Tugatish</button>' +
+          '<span style="color:var(--subtext); font-size:14px;">' + (idx + 1) + ' / ' + deck.length + '</span>' +
+        '</div>' +
+        '<div class="flash-container">' +
+          '<div class="flashcard" onclick="this.classList.toggle(\'flipped\'); haptic(\'light\');">' +
+            '<div class="card-face">' +
+              '<span class="card-tag">' + deckTitle + '</span>' +
+              '<div class="card-word">' + en + '</div>' +
+              '<button class="audio-btn" style="margin-bottom:12px;" onclick="event.stopPropagation(); speak(\'' + escapeJs(en) + '\')">🔊</button>' +
+              '<div class="card-hint">Tarjimasini ko\'rish uchun kartochkani bosing</div>' +
+            '</div>' +
+            '<div class="card-face card-back">' +
+              '<span class="card-tag">Tarjima</span>' +
+              '<div class="card-word" style="color:#64a5e8;">' + uz + '</div>' +
+              '<div class="card-hint">' + en + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flash-actions">' +
+            '<button class="btn-no" onclick="nextCard(false)">❌ Yana takrorlash</button>' +
+            '<button class="btn-yes" onclick="nextCard(true)">✅ Bildim</button>' +
+          '</div>' +
+        '</div>';
+
+      speak(en);
+    }
+
+    function nextCard(known) {
+      haptic(known ? "medium" : "light");
+      var en = deck[idx][0];
+      if (known) learnedSet.add(en);
+      else learnedSet.delete(en);
+      updateLearnedUI();
+      idx++;
+      renderFlashcard();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", function(e) {
+      var q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        renderHome();
+        return;
+      }
+
+      var results = [];
+      for (var c = 0; c < customWords.length; c++) {
+        if (customWords[c][0].toLowerCase().indexOf(q) !== -1 || customWords[c][1].toLowerCase().indexOf(q) !== -1) {
+          results.push(["Custom", customWords[c][0], customWords[c][1]]);
+        }
+      }
+
+      var levels = Object.keys(VOCAB);
+      for (var i = 0; i < levels.length; i++) {
+        var lvl = levels[i];
+        var topicsObj = VOCAB[lvl].topics;
+        var topicKeys = Object.keys(topicsObj);
+        for (var t = 0; t < topicKeys.length; t++) {
+          var words = topicsObj[topicKeys[t]];
+          for (var w = 0; w < words.length; w++) {
+            if (words[w][0].toLowerCase().indexOf(q) !== -1 || words[w][1].toLowerCase().indexOf(q) !== -1) {
+              results.push([lvl, words[w][0], words[w][1]]);
+            }
+          }
+        }
+      }
+
+      var app = document.getElementById("app");
+      var html = '<div class="section-title"><span>Topildi: ' + results.length + ' ta</span></div><div class="card-group">';
+      var limit = Math.min(results.length, 40);
+      for (var r = 0; r < limit; r++) {
+        var item = results[r];
+        html +=
+          '<div class="word-item">' +
+            '<div class="word-left">' +
+              '<div class="word-en">[' + item[0] + '] ' + item[1] + '</div>' +
+              '<div class="word-uz">' + item[2] + '</div>' +
+            '</div>' +
+            '<button class="audio-btn" onclick="speak(\'' + escapeJs(item[1]) + '\')">🔊</button>' +
+          '</div>';
+      }
+      html += '</div>';
+      app.innerHTML = html;
+    });
+
+    function openModal() {
+      haptic("light");
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function saveCustomWord() {
+      var en = document.getElementById("newEn").value.trim();
+      var uz = document.getElementById("newUz").value.trim();
+      if (!en || !uz) return;
+      customWords.unshift([en, uz]);
+      try {
+        localStorage.setItem("customWords", JSON.stringify(customWords));
+      } catch (e) {}
+      document.getElementById("newEn").value = "";
+      document.getElementById("newUz").value = "";
+      closeModal();
+      haptic("medium");
+      renderHome();
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
