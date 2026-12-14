@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>So‘z yodlash</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#eef6f1;--card:#fff;--ink:#12332a;--mut:#5d766d;--acc:#0f7a57;--hi:#ffd84d;--bad:#c93c3c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e211b;--card:#17332a;--ink:#e8f5ee;--mut:#97b5a8;--acc:#27a577;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;max-width:480px;margin:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:26px;margin-bottom:12px}
+button,input{font:inherit;color:inherit;border:0;border-radius:14px;padding:12px 14px;background:var(--card)}
+button{cursor:pointer;transition:transform .15s,background .2s}
+button:active{transform:scale(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.row button{flex:1}
+.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border-radius:24px;padding:28px 20px;text-align:center;margin-bottom:12px;animation:in .3s ease}
+.big{font-size:34px;font-weight:800;overflow-wrap:anywhere}
+.uz{font-size:22px;color:var(--acc);margin:6px 0 18px}
+.mut{color:var(--mut)}
+.opt{display:block;width:100%;margin-bottom:8px;text-align:left}
+.ok{background:var(--acc);color:#fff}.no{background:var(--bad);color:#fff}
+.say{background:var(--hi);color:#12332a;font-weight:700;margin-top:12px}
+input{width:100%;margin-bottom:8px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>So‘z yodlash</h1>
+<div class="row" id="topics"></div>
+<div class="row" id="subs"></div>
+<div class="row" id="levels"></div>
+<div class="row" id="modes"></div>
+<main id="view"></main>
+<p class="mut" id="score"></p>
+<script>
+// Yangi bo‘lim: #Mavzu/Bo‘lim. So‘z: daraja|inglizcha|o‘zbekcha|misol|tarjima
+window.EXTRA=`
+#👨‍👩‍👧 Hayot/Oila
+A1|mother|ona|My mother is kind.|Onam mehribon.
+A1|father|ota|My father works here.|Otam shu yerda ishlaydi.
+A1|sister|opa, singil|I have one sister.|Mening bitta singlim bor.
+A1|brother|aka, uka|His brother is tall.|Uning akasi baland bo‘yli.
+B1|relative|qarindosh|We visit our relatives.|Biz qarindoshlarnikiga boramiz.
+B1|bring up|tarbiyalamoq|She was brought up in a village.|U qishloqda tarbiyalangan.
+B1|generation|avlod|Each generation is different.|Har bir avlod har xil.
+B1|support|qo‘llab-quvvatlamoq|My parents support me.|Ota-onam meni qo‘llaydi.
+C1|upbringing|tarbiya|He had a strict upbringing.|U qattiq tarbiya ko‘rgan.
+C1|nurture|parvarishlamoq|Parents nurture their children.|Ota-onalar farzandlarini parvarishlaydi.
+C1|sibling|tug‘ishgan|Sibling rivalry is common.|Tug‘ishganlar raqobati ko‘p uchraydi.
+C1|estranged|uzoqlashib ketgan|He is estranged from his family.|U oilasidan uzoqlashib ketgan.
+#👨‍👩‍👧 Hayot/Salomatlik
+A1|head|bosh|My head hurts.|Boshim og‘riyapti.
+A1|doctor|shifokor|She is a doctor.|U shifokor.
+A1|sleep|uxlamoq|I sleep well.|Men yaxshi uxlayman.
+A1|sick|kasal|He is sick today.|U bugun kasal.
+B1|appointment|qabulga yozilish|I have an appointment at two.|Soat ikkida qabulim bor.
+B1|recover|sog‘aymoq|She will recover soon.|U tez orada sog‘ayadi.
+B1|treatment|davolash|The treatment helped.|Davolash yordam berdi.
+B1|healthy|sog‘lom|Eat healthy food.|Sog‘lom ovqat yeng.
+C1|chronic|surunkali|He has chronic pain.|Uning surunkali og‘rig‘i bor.
+C1|alleviate|yengillashtirmoq|This can alleviate stress.|Bu stressni yengillashtirishi mumkin.
+C1|susceptible|moyil|Children are susceptible to colds.|Bolalar shamollashga moyil.
+C1|sedentary|kam harakatli|A sedentary life is harmful.|Kam harakatli hayot zararli.
+#🎓 O‘qish va ish/Maktab
+A1|book|kitob|Open your book.|Kitobingizni oching.
+A1|pen|ruchka|I need a pen.|Menga ruchka kerak.
+A1|teacher|o‘qituvchi|Our teacher is nice.|O‘qituvchimiz yaxshi.
+A1|lesson|dars|The lesson is over.|Dars tugadi.
+B1|improve|yaxshilamoq|I want to improve my English.|Ingliz tilimni yaxshilamoqchiman.
+B1|knowledge|bilim|Reading gives knowledge.|O‘qish bilim beradi.
+B1|assignment|topshiriq|Finish the assignment.|Topshiriqni tugating.
+B1|revise|takrorlamoq|I revise before exams.|Imtihon oldidan takrorlayman.
+C1|curriculum|o‘quv dasturi|The curriculum has changed.|O‘quv dasturi o‘zgardi.
+C1|comprehensive|keng qamrovli|This is a comprehensive guide.|Bu keng qamrovli qo‘llanma.
+C1|scrutinize|sinchiklab tekshirmoq|Experts scrutinize the data.|Mutaxassislar ma’lumotni sinchiklab tekshiradi.
+C1|proficiency|mahorat darajasi|The test measures proficiency.|Test mahorat darajasini o‘lchaydi.
+#🎓 O‘qish va ish/Ish
+A1|job|ish|I like my job.|Ishim menga yoqadi.
+A1|office|ofis|She is in the office.|U ofisda.
+A1|money|pul|I have some money.|Menda biroz pul bor.
+A1|boss|boshliq|My boss is busy.|Boshlig‘im band.
+B1|salary|maosh|The salary is good.|Maosh yaxshi.
+B1|apply|ariza bermoq|I will apply for this job.|Bu ishga ariza beraman.
+B1|colleague|hamkasb|My colleague helps me.|Hamkasbim yordam beradi.
+B1|deadline|muddat|The deadline is Friday.|Muddat juma kuni.
+C1|negotiate|muzokara qilmoq|We negotiate the price.|Narxni muzokara qilamiz.
+C1|redundant|ishdan qisqartirilgan|He was made redundant.|U ishdan qisqartirildi.
+C1|incentive|rag‘bat|Bonuses are an incentive.|Mukofotlar rag‘batdir.
+C1|delegate|vazifa topshirmoq|Good leaders delegate tasks.|Yaxshi rahbarlar vazifa topshiradi.
+#🌿 Umumiy/Tabiat
+A1|tree|daraxt|The tree is old.|Daraxt qari.
+A1|river|daryo|The river is long.|Daryo uzun.
+A1|sun|quyosh|The sun is hot.|Quyosh issiq.
+A1|rain|yomg‘ir|I like rain.|Yomg‘ir menga yoqadi.
+B1|environment|atrof-muhit|Protect the environment.|Atrof-muhitni asrang.
+B1|pollution|ifloslanish|Air pollution is a problem.|Havo ifloslanishi muammo.
+B1|recycle|qayta ishlamoq|We recycle paper.|Biz qog‘ozni qayta ishlaymiz.
+B1|wildlife|yovvoyi tabiat|The park has rich wildlife.|Bog‘da yovvoyi tabiat boy.
+C1|sustainable|barqaror|We need sustainable energy.|Bizga barqaror energiya kerak.
+C1|biodiversity|biologik xilma-xillik|Forests support biodiversity.|O‘rmonlar biologik xilma-xillikni saqlaydi.
+C1|deplete|kamaytirib yubormoq|We deplete natural resources.|Tabiiy boyliklarni kamaytirib yuboryapmiz.
+C1|drought|qurg‘oqchilik|The drought lasted a year.|Qurg‘oqchilik bir yil davom etdi.
+#🌿 Umumiy/Fe’llar
+A1|go|bormoq|I go to school.|Men maktabga boraman.
+A1|come|kelmoq|Come here, please.|Bu yerga keling.
+A1|read|o‘qimoq|I read every day.|Har kuni o‘qiyman.
+A1|write|yozmoq|Write your name.|Ismingizni yozing.
+B1|decide|qaror qilmoq|We decided to stay.|Qolishga qaror qildik.
+B1|explain|tushuntirmoq|Can you explain this?|Buni tushuntira olasizmi?
+B1|avoid|qochmoq|Avoid this mistake.|Bu xatodan qoching.
+B1|achieve|erishmoq|You can achieve your goal.|Maqsadingizga erisha olasiz.
+C1|undermine|putur yetkazmoq|Lies undermine trust.|Yolg‘on ishonchga putur yetkazadi.
+C1|facilitate|osonlashtirmoq|Technology facilitates learning.|Texnologiya o‘rganishni osonlashtiradi.
+C1|anticipate|oldindan kutmoq|We anticipate some problems.|Ayrim muammolarni kutyapmiz.
+C1|endeavour|intilmoq|We endeavour to help.|Yordam berishga intilamiz.
+#🏠 Kundalik/Uy
+A1|house|uy|Our house is small.|Uyimiz kichik.
+A1|door|eshik|Close the door.|Eshikni yoping.
+A1|window|deraza|Open the window.|Derazani oching.
+A1|table|stol|The cup is on the table.|Piyola stol ustida.
+A1|chair|stul|Take a chair.|Stul oling.
+A1|bed|karavot|The bed is soft.|Karavot yumshoq.
+B1|furniture|mebel|We bought new furniture.|Yangi mebel oldik.
+B1|rent|ijaraga olmoq|They rent a flat.|Ular kvartira ijaraga olishadi.
+B1|neighbour|qo‘shni|Our neighbour is friendly.|Qo‘shnimiz xushmuomala.
+B1|repair|ta’mirlamoq|He can repair the roof.|U tomni ta’mirlay oladi.
+B1|comfortable|qulay|This sofa is comfortable.|Bu divan qulay.
+B1|household|xonadon|Every household needs water.|Har bir xonadonga suv kerak.
+C1|dwelling|turar joy|It is a modest dwelling.|Bu kamtarona turar joy.
+C1|refurbish|yangilab ta’mirlamoq|They refurbished the kitchen.|Ular oshxonani yangilashdi.
+C1|spacious|keng|The hall is spacious.|Zal keng.
+C1|dilapidated|vayrona|The old barn is dilapidated.|Eski omborxona vayrona holda.
+#🏠 Kundalik/Kiyim
+A1|shirt|ko‘ylak (erkaklar)|His shirt is white.|Uning ko‘ylagi oq.
+A1|shoes|poyabzal|My shoes are new.|Poyabzalim yangi.
+A1|hat|shlyapa|Wear a hat.|Shlyapa kiying.
+A1|coat|palto|Take your coat.|Paltoyingizni oling.
+A1|dress|ayollar ko‘ylagi|She has a red dress.|Uning qizil ko‘ylagi bor.
+A1|socks|paypoq|These socks are warm.|Bu paypoqlar issiq.
+B1|fashion|moda|She follows fashion.|U modani kuzatadi.
+B1|suit|kostyum|He wears a suit.|U kostyum kiyadi.
+B1|fit|loyiq kelmoq|These jeans fit me.|Bu jinsi menga loyiq.
+B1|fabric|mato|The fabric is soft.|Mato yumshoq.
+C1|attire|libos|Formal attire is required.|Rasmiy libos talab qilinadi.
+C1|garment|kiyim-bosh|Wash the garment gently.|Kiyimni ehtiyotlab yuving.
+C1|flamboyant|ko‘zga tashlanadigan|He wears flamboyant clothes.|U ko‘zga tashlanadigan kiyim kiyadi.
+C1|understated|oddiy va nafis|Her style is understated.|Uning uslubi oddiy va nafis.
+#💻 Zamonaviy/Texnologiya
+A1|phone|telefon|My phone is here.|Telefonim shu yerda.
+A1|computer|kompyuter|I use a computer.|Men kompyuter ishlataman.
+A1|screen|ekran|The screen is big.|Ekran katta.
+A1|photo|surat|Send me a photo.|Menga surat yuboring.
+B1|download|yuklab olmoq|Download the app.|Ilovani yuklab oling.
+B1|password|parol|Change your password.|Parolingizni o‘zgartiring.
+B1|device|qurilma|This device is useful.|Bu qurilma foydali.
+B1|update|yangilamoq|Update your software.|Dasturingizni yangilang.
+B1|search|qidirmoq|Search for the answer.|Javobni qidiring.
+B1|delete|o‘chirmoq|Do not delete the file.|Faylni o‘chirmang.
+C1|encryption|shifrlash|Encryption protects data.|Shifrlash ma’lumotni himoyalaydi.
+C1|obsolete|eskirgan|This model is obsolete.|Bu model eskirgan.
+C1|breakthrough|katta yutuq|It was a major breakthrough.|Bu katta yutuq edi.
+C1|ubiquitous|hamma joyda uchraydigan|Phones are ubiquitous.|Telefonlar hamma joyda bor.
+#💬 Muloqot/His-tuyg‘u
+A1|happy|baxtli|I am happy.|Men baxtliman.
+A1|sad|xafa|Why are you sad?|Nega xafasiz?
+A1|angry|jahli chiqqan|He is angry.|Uning jahli chiqqan.
+A1|tired|charchagan|We are tired.|Biz charchadik.
+A1|love|sevmoq|I love my family.|Oilamni sevaman.
+A1|afraid|qo‘rqqan|She is afraid of dogs.|U itlardan qo‘rqadi.
+B1|proud|faxrlanadigan|I am proud of you.|Sizdan faxrlanaman.
+B1|nervous|hayajonlangan|He feels nervous.|U hayajonlanyapti.
+B1|disappointed|hafsalasi pir bo‘lgan|She was disappointed.|Uning hafsalasi pir bo‘ldi.
+B1|grateful|minnatdor|We are grateful for your help.|Yordamingiz uchun minnatdormiz.
+C1|apprehensive|xavotirda|I am apprehensive about the trip.|Safardan xavotirdaman.
+C1|elated|nihoyatda xursand|They were elated.|Ular nihoyatda xursand edi.
+C1|indignant|g‘azablangan|He was indignant at the claim.|U bu da’vodan g‘azablandi.
+C1|empathy|hamdardlik|Show some empathy.|Biroz hamdardlik ko‘rsating.
+#💬 Muloqot/Sifatlar
+A1|big|katta|It is a big city.|Bu katta shahar.
+A1|small|kichik|I have a small bag.|Kichik sumkam bor.
+A1|new|yangi|This is a new car.|Bu yangi mashina.
+A1|old|eski|That is an old bridge.|U eski ko‘prik.
+A1|hot|issiq|The tea is hot.|Choy issiq.
+A1|cold|sovuq|Winter is cold.|Qish sovuq.
+B1|useful|foydali|This tip is useful.|Bu maslahat foydali.
+B1|dangerous|xavfli|The road is dangerous.|Yo‘l xavfli.
+B1|popular|mashhur|The song is popular.|Qo‘shiq mashhur.
+B1|reliable|ishonchli|He is a reliable friend.|U ishonchli do‘st.
+C1|meticulous|o‘ta puxta|She is meticulous.|U o‘ta puxta.
+C1|ambiguous|ikki ma’noli|The answer was ambiguous.|Javob ikki ma’noli edi.
+C1|profound|chuqur|It had a profound effect.|Bu chuqur ta’sir qildi.
+C1|plausible|ishonsa bo‘ladigan|That sounds plausible.|Bu haqiqatga yaqin eshitiladi.`;
+</script>
+<script>
+// Yangi so‘z: inglizcha|o‘zbekcha|misol|misol tarjimasi. Tartib: 2 ta A1, 2 ta B1, 2 ta C1
+const DATA={
+'⚽ Sport':{
+'Futbol':`ball|to‘p|The ball is new.|To‘p yangi.
+goal|gol|He scored a goal.|U gol urdi.
+referee|hakam|The referee stopped the game.|Hakam o‘yinni to‘xtatdi.
+opponent|raqib|Our opponent is strong.|Raqibimiz kuchli.
+relentless|tinimsiz|They made relentless attacks.|Ular tinimsiz hujum qilishdi.
+resilience|bardoshlilik|The team showed great resilience.|Jamoa katta bardosh ko‘rsatdi.`,
+'Voleybol':`net|to‘r|The net is high.|To‘r baland.
+jump|sakramoq|I can jump high.|Men baland sakray olaman.
+serve|to‘p kiritmoq|It is your turn to serve.|To‘p kiritish navbati sizda.
+teammate|jamoadosh|My teammate helped me.|Jamoadoshim menga yordam berdi.
+formidable|juda kuchli|They are a formidable team.|Ular juda kuchli jamoa.
+synchronize|moslashtirmoq|Players synchronize their moves.|O‘yinchilar harakatini moslashtiradi.`},
+'🍎 Ovqat':{
+'Mevalar':`apple|olma|I eat an apple.|Men olma yeyman.
+grape|uzum|This grape is sweet.|Bu uzum shirin.
+ripe|pishgan|The banana is ripe.|Banan pishgan.
+harvest|hosil|The harvest was good.|Hosil yaxshi bo‘ldi.
+succulent|sersuv|The peach is succulent.|Shaftoli sersuv.
+perishable|tez buziladigan|Berries are perishable.|Rezavorlar tez buziladi.`,
+'Ichimliklar':`water|suv|I drink water.|Men suv ichaman.
+milk|sut|The milk is cold.|Sut sovuq.
+beverage|ichimlik|Tea is a popular beverage.|Choy mashhur ichimlik.
+refreshing|tetiklantiruvchi|Lemonade is refreshing.|Limonad tetiklantiradi.
+quench|(chanqoqni) qondirmoq|Water can quench your thirst.|Suv chanqog‘ingizni qondiradi.
+infuse|damlamoq|Infuse the tea for five minutes.|Choyni besh daqiqa damlang.`},
+'✈️ Sayohat':{
+'Aeroport':`plane|samolyot|The plane is big.|Samolyot katta.
+bag|sumka|This is my bag.|Bu mening sumkam.
+boarding|samolyotga chiqish|Boarding starts at six.|Chiqish soat oltida boshlanadi.
+delay|kechikish|There is a long delay.|Uzoq kechikish bor.
+itinerary|sayohat rejasi|Check your itinerary.|Sayohat rejangizni tekshiring.
+disembark|(samolyotdan) tushmoq|Passengers began to disembark.|Yo‘lovchilar tusha boshladi.`,
+'Mehmonxona':`room|xona|My room is clean.|Xonam toza.
+key|kalit|Here is your key.|Mana kalitingiz.
+reservation|bron|I have a reservation.|Menda bron bor.
+available|bo‘sh, mavjud|Is a room available?|Bo‘sh xona bormi?
+amenities|qulayliklar|The hotel has modern amenities.|Mehmonxonada zamonaviy qulayliklar bor.
+impeccable|benuqson|The service was impeccable.|Xizmat benuqson edi.`}};
+const $=id=>document.getElementById(id),mix=a=>a.sort(()=>Math.random()-.5);
+const parse=s=>s.split('\n').map((l,n)=>{const[en,uz,ex,exu]=l.split('|');return{en,uz,ex,exu,lv:['A1','B1','C1'][n/2|0]}});
+for(const t in DATA)for(const k in DATA[t])DATA[t][k]=parse(DATA[t][k]);
+let cur;(window.EXTRA||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;
+  if(l[0]==='#'){const[t,k]=l.slice(1).split('/');DATA[t]??={};cur=DATA[t][k]??=[];return}
+  const[lv,en,uz,ex,exu]=l.split('|');cur.push({lv,en,uz,ex,exu})});
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+let topic=Object.keys(DATA)[0],sub='Futbol',level='A1',mode='Kartochka',i=0,pts=0;
+try{pts=+localStorage.getItem('pts')||0}catch(e){}
+
+let player;
+function speak(t){
+  const tts=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)};
+  player?.pause();
+  player=new Audio('https://dict.youdao.com/dictvoice?type=2&audio='+encodeURIComponent(t));
+  player.onerror=tts;
+  player.play().catch(tts);
+}
+function el(tag,text,cls,click){const e=document.createElement(tag);e.textContent=text;e.className=cls||'';if(click)e.onclick=click;return e}
+function tabs(id,list,cur,set){$(id).replaceChildren(...list.map(x=>el('button',x,x===cur?'on':'',()=>{set(x);i=0;draw()})))}
+
+function draw(){
+  tabs('topics',Object.keys(DATA),topic,x=>{topic=x;sub=Object.keys(DATA[x])[0]});
+  tabs('subs',Object.keys(DATA[topic]),sub,x=>sub=x);
+  tabs('levels',['A1','B1','C1'],level,x=>level=x);
+  tabs('modes',['Kartochka','Test','Tinglash','Yozish'],mode,x=>mode=x);
+  show();
+}
+function show(){
+  const list=DATA[topic][sub].filter(w=>w.lv===level),w=list[i%list.length],v=$('view');
+  const card=el('div','','card');v.replaceChildren(card);
+  if(!w){card.textContent='Bu darajada hali so‘z yo‘q.';return}
+  $('score').textContent='Ball: '+pts;
+  const next=()=>{i++;show()};
+  if(mode==='Kartochka'){
+    card.append(el('div',w.en,'big'),el('div',w.uz,'uz'),el('p',w.ex),el('p',w.exu,'mut'),
+      el('button','🔊 So‘z','say',()=>speak(w.en)),el('span',' '),el('button','🔊 Misol','say',()=>speak(w.ex)));
+    v.append(el('button','Keyingi so‘z','opt on',next));return;
+  }
+  let done=false;
+  const answer=(good,btn)=>{
+    if(done)return;done=true;
+    if(good){pts+=10;try{localStorage.setItem('pts',pts)}catch(e){}}
+    btn.classList.add(good?'ok':'no');
+    tg?.HapticFeedback?.notificationOccurred(good?'success':'error');
+    $('score').textContent='Ball: '+pts;
+    v.append(el('p',(good?'To‘g‘ri! ':'Xato. ')+w.en+' = '+w.uz),el('button','Keyingi savol','opt on',next));
+  };
+  if(mode==='Yozish'){
+    card.append(el('div',w.uz,'big'),el('p','Inglizchasini yozing','mut'));
+    const inp=el('input','');inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;
+    const b=el('button','Tekshirish','opt',()=>answer(inp.value.trim().toLowerCase()===w.en,b));
+    v.append(inp,b);return;
+  }
+  if(mode==='Tinglash'){card.append(el('button','🔊 Tinglang','say',()=>speak(w.en)))}
+  else card.append(el('div',w.en,'big'));
+  const others=mix(Object.values(DATA[topic]).flat().filter(x=>x.uz!==w.uz)).slice(0,3);
+  mix([w,...others]).forEach(o=>{const b=el('button',o.uz,'opt',()=>answer(o===w,b));v.append(b)});
+}
+draw();
+</script>
+</body>
+</html>
